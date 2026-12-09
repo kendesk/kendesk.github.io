@@ -27,7 +27,7 @@
 :root[data-theme="light"] .site-footer{background:#efe8d8}
 :root[data-theme="light"] .hero::after{
   background:linear-gradient(100deg, rgba(246,241,231,.95) 30%, rgba(246,241,231,.68) 62%, rgba(246,241,231,.35)),
-  url('assets/hero-biz.svg') center/cover no-repeat;
+  url('assets/hero-biz-optimized.svg') center/cover no-repeat;
 }
 :root[data-theme="light"] .hero h1{color:var(--ink)}
 :root[data-theme="light"] .hero-lines b{color:var(--ink)}
@@ -108,8 +108,7 @@ section{padding:64px 0 8px}
 .hero::after{
   content:"";position:absolute;inset:0;z-index:0;
   background:linear-gradient(100deg, rgba(9,10,17,.93) 30%, rgba(9,10,17,.62) 62%, rgba(9,10,17,.38)),
-  url('assets/hero-night.svg') center/cover no-repeat;
-  animation:heroZoom 18s ease-in-out infinite alternate;
+  url('assets/hero-night-optimized.svg') center/cover no-repeat;
 }
 .hero::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -334,3 +333,34 @@ details p{color:var(--ink2);margin:10px 0 2px}
   section{padding:48px 0 6px}
   .footer-inner{grid-template-columns:1fr}
 }
+
+
+/* 目的別入口・検索入口ページ（2026-12-10） */
+.purpose-nav{max-width:1120px;margin:0 auto;padding:28px 24px 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.purpose-tile{min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface);text-decoration:none;transition:border-color .18s ease,transform .18s ease}
+.purpose-tile span{font-family:var(--serif);font-size:18px;font-weight:700}
+.purpose-tile small{color:var(--muted);font-size:12.5px;line-height:1.45}
+.purpose-tile:hover{border-color:var(--shu);transform:translateY(-2px)}
+.guide-h{font-size:22px;margin:30px 0 12px}
+.guide-links{display:flex;flex-wrap:wrap;gap:10px}
+.guide-links a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;font-weight:700;background:var(--surface)}
+.guide-links a:hover{border-color:var(--shu);color:var(--shu)}
+.page-title{font-family:var(--serif);font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0}
+.guide-main{max-width:820px}
+.guide-main section{padding:34px 0 4px}
+.guide-main h2{font-family:var(--serif);font-size:clamp(24px,4vw,32px);line-height:1.4;margin:0 0 12px}
+.guide-main h3{font-family:var(--serif);font-size:20px;margin:24px 0 8px}
+.guide-main p,.guide-main li{color:var(--ink2)}
+.guide-main ul,.guide-main ol{padding-left:1.4em}
+.breadcrumb{color:var(--muted);font-size:13px;margin:28px 0 18px}
+.breadcrumb a{color:var(--shu);font-weight:700}
+.guide-cta{margin:34px 0;padding:24px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.guide-cta p{margin-top:0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--shu);outline-offset:3px}
+.theme-btn{min-height:48px;padding:10px 14px}
+@media (max-width:719px){
+  .purpose-nav{grid-template-columns:1fr 1fr;padding:22px 16px 0}
+  .purpose-tile{min-height:72px;padding:12px}
+  .purpose-tile span{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.purpose-tile{transition:none}.purpose-tile:hover{transform:none}}

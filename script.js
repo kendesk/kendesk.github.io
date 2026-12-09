@@ -52,6 +52,7 @@
 // 紹介スライドの左右ボタン
 document.querySelectorAll('.carousel').forEach(function (car) {
   var track = car.querySelector('.car-track');
+  if(!track || !car.querySelector('.prev') || !car.querySelector('.next')){ return; }
   var step = function () { return track.clientWidth * 0.92; };
   car.querySelector('.prev').addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
   car.querySelector('.next').addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
