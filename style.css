@@ -213,9 +213,21 @@ a.card{flex-direction:row;align-items:center}
 .card-price,.price{font-family:var(--serif);color:var(--shu);font-weight:800;font-size:19px}
 .price-note{color:var(--muted);font-size:13px}
 
-/* 本のカード */
-.book-card{align-items:flex-start}
-.book-cover{width:118px;height:auto;border-radius:8px;border:1px solid var(--line2);box-shadow:var(--shadow)}
+/* 本のカード：カード幅に文字を押し込めず、表紙と書名が読める幅を先に確保する */
+#books .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.book-card{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:start;column-gap:16px;row-gap:6px}
+.book-card img{width:84px;height:134px;object-fit:cover;border-radius:6px;border:1px solid var(--line2);box-shadow:var(--shadow);grid-row:1 / span 2}
+.book-card .card-body{min-width:0;padding-top:2px}
+.book-card .card-title{font-size:20px;line-height:1.45;overflow-wrap:anywhere}
+.book-card .card-sub{line-height:1.5}
+.book-card .card-price{white-space:nowrap;padding-top:2px}
+.book-card .card-arrow{grid-column:3;justify-self:end;align-self:end;margin-left:0}
+@media (max-width:420px){
+  .book-card{grid-template-columns:76px minmax(0,1fr);padding:20px 18px}
+  .book-card img{width:76px;height:122px}
+  .book-card .card-price{grid-column:2}
+  .book-card .card-arrow{display:none}
+}
 
 /* 紹介スライド（カルーセル） */
 .carousel{position:relative;margin:10px 0 30px}
