@@ -376,3 +376,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .purpose-tile span{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.purpose-tile{transition:none}.purpose-tile:hover{transform:none}}
+
+/* 参考サイト反映（2026-12-14）：CTAの押しやすさ／フッターのタップ領域／短いマイクロモーション */
+.btn{min-height:52px;transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .18s ease,border-color .18s ease}
+.btn:active,.purpose-tile:active,.guide-links a:active{transform:scale(.98)}
+.card-arrow{transition:transform .18s cubic-bezier(.2,.7,.2,1)}
+a.card:hover .card-arrow{transform:translateX(3px)}
+.footer-nav a{display:inline-flex;align-items:center;min-height:44px}
+.footer-nav{gap:2px}
+@media (prefers-reduced-motion:reduce){
+  .btn,.card-arrow{transition:none}
+  .btn:active,.purpose-tile:active,.guide-links a:active,a.card:hover .card-arrow{transform:none}
+}
