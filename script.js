@@ -68,3 +68,16 @@ document.querySelectorAll('.carousel').forEach(function (car) {
     try{ localStorage.setItem('kk-theme', next); }catch(e){}
   });
 })();
+
+// 本カードのスクロール出現
+(function(){
+  var cards=document.querySelectorAll('#books .book-card');
+  if(!cards.length){return;}
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    cards.forEach(function(c){c.classList.add('in');});return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.15});
+  cards.forEach(function(c){io.observe(c);});
+})();

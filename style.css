@@ -424,8 +424,10 @@ footer,.site-footer{background:var(--indigo-deep);color:var(--cream);overflow:hi
 .book-card img{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 a.book-card:hover img{transform:translateY(-4px) rotate(-1deg)}
 @keyframes book-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#books .book-card{animation:book-in .55s ease both}
+#books .book-card{opacity:0}#books .book-card.in{animation:book-in .55s ease both}
 #books .book-card:nth-child(2){animation-delay:.07s}#books .book-card:nth-child(3){animation-delay:.14s}
 #books .book-card:nth-child(4){animation-delay:.21s}#books .book-card:nth-child(5){animation-delay:.28s}
 #books .book-card:nth-child(6){animation-delay:.35s}#books .book-card:nth-child(7){animation-delay:.42s}
-@media (prefers-reduced-motion:reduce){#books .book-card{animation:none}.book-card img{transition:none}}
+@media (prefers-reduced-motion:reduce){#books .book-card{animation:none;opacity:1}.book-card img{transition:none}}
+
+.no-js #books .book-card{opacity:1}
