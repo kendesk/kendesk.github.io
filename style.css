@@ -416,3 +416,16 @@ footer,.site-footer{background:var(--indigo-deep);color:var(--cream);overflow:hi
   .stats li{border-left:none;border-top:1px solid var(--line);padding:18px 0 0}
   .stats li:first-child{border-top:none;padding-top:0}
 }
+
+/* 本カード: 一言・新刊バッジ・動き（2026-12-21） */
+.book-badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.18em;color:#fff;background:var(--shu-btn);border-radius:4px;padding:4px 10px}
+.card-hook{color:var(--ink);font-size:14.5px;line-height:1.65}
+.book-cta{font-weight:800;color:var(--shu);font-size:14px}
+.book-card img{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+a.book-card:hover img{transform:translateY(-4px) rotate(-1deg)}
+@keyframes book-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#books .book-card{animation:book-in .55s ease both}
+#books .book-card:nth-child(2){animation-delay:.07s}#books .book-card:nth-child(3){animation-delay:.14s}
+#books .book-card:nth-child(4){animation-delay:.21s}#books .book-card:nth-child(5){animation-delay:.28s}
+#books .book-card:nth-child(6){animation-delay:.35s}#books .book-card:nth-child(7){animation-delay:.42s}
+@media (prefers-reduced-motion:reduce){#books .book-card{animation:none}.book-card img{transition:none}}
